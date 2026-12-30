@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reddit-auto-post-publisher"
+version = "0.1.0"
+description = "Bi-weekly Reddit Auto-Post Publisher for AI/ML learners (u/LectureCreative6684) — official OAuth 2.0 /api/submit client, arXiv/HN/RSS/GitHub signal collector, grounded Reddit Markdown drafter, Gmail review, and GitHub Actions automation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Navin Tigga" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+
+[project.scripts]
+reddit-publish = "reddit_publisher.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

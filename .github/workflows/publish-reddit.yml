@@ -1,0 +1,160 @@
+name: Publish Reddit Post (Official OAuth API)
+
+on:
+  schedule:
+    # Twice weekly (bi-weekly) catalog showcase on own profile u_LectureCreative6684:
+    # Tuesday & Friday at 08:30 PM IST (15:00 UTC) — skipped automatically if OAuth secrets unset.
+    - cron: "0 15 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Publish mode"
+        required: true
+        default: "publish-next"
+        type: choice
+        options:
+          - publish-next
+          - post-repo
+          - post-custom
+      subreddit:
+        description: "Target subreddit or profile (default: u_LectureCreative6684)"
+        required: false
+        default: "u_LectureCreative6684"
+        type: string
+      repo:
+        description: "Public GitHub repo name (for mode=post-repo)"
+        required: false
+        default: ""
+        type: string
+      title:
+        description: "Post title (<= 300 chars, for mode=post-custom)"
+        required: false
+        default: ""
+        type: string
+      text:
+        description: "Post Markdown body (for mode=post-custom)"
+        required: false
+        default: ""
+        type: string
+      flair_text:
+        description: "Optional subreddit flair text (e.g. Project, Discussion, Resource)"
+        required: false
+        default: ""
+        type: string
+      links_in_comment:
+        description: "Post GitHub/source links in the first comment instead of the body"
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: "Preview only without submitting to Reddit"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: pip install --no-deps -e .
+
+      - name: Check Reddit OAuth readiness
+        id: creds
+        env:
+          REDDIT_REFRESH_TOKEN: ${{ secrets.REDDIT_REFRESH_TOKEN }}
+          REDDIT_ACCESS_TOKEN: ${{ secrets.REDDIT_ACCESS_TOKEN }}
+          REDDIT_PASSWORD: ${{ secrets.REDDIT_PASSWORD }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [[ -n "$REDDIT_REFRESH_TOKEN" || -n "$REDDIT_ACCESS_TOKEN" || -n "$REDDIT_PASSWORD" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$EVENT_NAME" == "workflow_dispatch" && "$INPUT_DRY_RUN" == "true" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping live Reddit publish: no REDDIT_REFRESH_TOKEN / REDDIT_ACCESS_TOKEN configured yet."
+            echo "Add approved Reddit OAuth secrets to enable automated publishing, or use drafted emails for manual posting." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publish to Reddit
+        if: steps.creds.outputs.ready == 'true'
+        id: pub
+        env:
+          REDDIT_USERNAME: ${{ vars.REDDIT_USERNAME || 'LectureCreative6684' }}
+          REDDIT_DEFAULT_SUBREDDIT: ${{ vars.REDDIT_DEFAULT_SUBREDDIT || 'u_LectureCreative6684' }}
+          REDDIT_USER_AGENT: ${{ vars.REDDIT_USER_AGENT }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_REFRESH_TOKEN: ${{ secrets.REDDIT_REFRESH_TOKEN }}
+          REDDIT_ACCESS_TOKEN: ${{ secrets.REDDIT_ACCESS_TOKEN }}
+          REDDIT_PASSWORD: ${{ secrets.REDDIT_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_OWNER: ${{ vars.GITHUB_OWNER || github.repository_owner }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_SUBREDDIT: ${{ inputs.subreddit }}
+          INPUT_REPO: ${{ inputs.repo }}
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_TEXT: ${{ inputs.text }}
+          INPUT_FLAIR: ${{ inputs.flair_text }}
+          INPUT_LINKS_IN_COMMENT: ${{ inputs.links_in_comment }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          MODE="${INPUT_MODE:-publish-next}"
+          SR="${INPUT_SUBREDDIT:-u_LectureCreative6684}"
+          DRY_RUN="false"
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$INPUT_DRY_RUN" == "true" ]]; then
+            DRY_RUN="true"
+          fi
+          # Scheduled runs always post to the user's own profile to avoid spamming subreddits.
+          if [[ "$EVENT_NAME" == "schedule" ]]; then
+            MODE="publish-next"
+            SR="${REDDIT_DEFAULT_SUBREDDIT:-u_LectureCreative6684}"
+          fi
+
+          ARGS=()
+          if [[ "$MODE" == "publish-next" ]]; then
+            ARGS=(publish-next --catalog posts/catalog.json --state posts/state.json --subreddit "$SR" --summary-file "$GITHUB_STEP_SUMMARY")
+            [[ "$INPUT_LINKS_IN_COMMENT" == "true" ]] && ARGS+=(--links-in-comment)
+            [[ -n "$INPUT_FLAIR" ]] && ARGS+=(--flair-text "$INPUT_FLAIR")
+          elif [[ "$MODE" == "post-repo" ]]; then
+            ARGS=(post-repo --repo "$INPUT_REPO" --subreddit "$SR" --summary-file "$GITHUB_STEP_SUMMARY")
+            [[ "$INPUT_LINKS_IN_COMMENT" == "true" ]] && ARGS+=(--links-in-comment)
+            [[ -n "$INPUT_FLAIR" ]] && ARGS+=(--flair-text "$INPUT_FLAIR")
+          else
+            ARGS=(post-text --title "$INPUT_TITLE" --text "$INPUT_TEXT" --subreddit "$SR" --summary-file "$GITHUB_STEP_SUMMARY")
+            [[ -n "$INPUT_FLAIR" ]] && ARGS+=(--flair-text "$INPUT_FLAIR")
+          fi
+
+          [[ "$DRY_RUN" == "true" ]] && ARGS+=(--dry-run)
+          reddit-publish "${ARGS[@]}"
+
+          if [[ "$MODE" == "publish-next" && "$DRY_RUN" == "false" ]]; then
+            echo "commit_state=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "commit_state=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit published state
+        if: steps.pub.outputs.commit_state == 'true'
+        run: |
+          if [[ -n "$(git status --porcelain posts/state.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add posts/state.json
+            git commit -m "chore: record published Reddit post"
+            git push
+          fi

@@ -1,0 +1,107 @@
+{
+  "posts": [
+    {
+      "slug": "rag-from-scratch-lessons",
+      "repo": "6Jul_Enterprise-RAG-Knowledge-Assistant",
+      "title": "What I learned building an Enterprise RAG assistant from scratch (FAISS + LangChain + FastAPI)",
+      "summary": "**TL;DR:** Most RAG tutorials stop at `similarity_search(query)` inside a notebook. When I wired up a modular PDF/text RAG service with FastAPI, Sentence Transformers, FAISS, and LangChain, the real lessons were all in chunking, preprocessing, and evaluation—not the prompt.",
+      "what_i_learned": [
+        "Preprocessing and recursive chunking quality matter far more than swapping embedding models early.",
+        "Separating document ingestion, vector indexing (FAISS), retrieval, and the FastAPI REST layer makes debugging retrieval misses way easier.",
+        "Setting up an evaluation pipeline early keeps you from guessing whether a chunk-size tweak actually helped."
+      ],
+      "try_this": "Take 5 PDFs you actually care about, index them with two different chunk sizes (e.g. 400 vs. 1000 chars), write 10 questions where you know the exact source paragraph, and inspect which top-3 chunks come back before even calling an LLM.",
+      "discussion_question": "For folks building RAG while learning—what chunking or retrieval fix gave you the biggest jump in answer quality?",
+      "repo_url": "https://github.com/SchemedCoder/6Jul_Enterprise-RAG-Knowledge-Assistant",
+      "target_subreddit": "u_LectureCreative6684",
+      "recommended_subreddits": ["u_LectureCreative6684", "LearnMachineLearning", "LLMDevs"],
+      "flair_text": "Project"
+    },
+    {
+      "slug": "market-mlops-phase1",
+      "repo": "market-mlops-phase1",
+      "title": "How I moved a time-series ML project out of Jupyter using DuckDB, pgvector, MLflow, and GitHub Actions",
+      "summary": "**TL;DR:** If you're learning MLOps, you don't need Kubernetes on day one. I built a small, reproducible MLOps pipeline for 5-minute OHLCV Parquet candles using DuckDB for SQL feature engineering, PostgreSQL (pgvector) + MLflow for experiment tracking/registry, and GitHub Actions for CI and retraining.",
+      "what_i_learned": [
+        "Chronological train/test splits are mandatory for time-series data—random splits silently leak future patterns and inflate metrics.",
+        "DuckDB SQL over local Parquet files gives you fast, repeatable feature engineering without spinning up a heavy cluster.",
+        "Pairing pytest + Ruff with MLflow tracking makes every model run reproducible and easier to audit."
+      ],
+      "try_this": "Pick one tabular/time-series CSV or Parquet dataset you've trained a Random Forest on, move the feature logic into a DuckDB SQL script, log your run parameters and metrics to a local MLflow server, and run it through a single GitHub Actions workflow.",
+      "discussion_question": "If you're learning MLOps right now, which tool gave you the steepest learning curve—tracking, containerization, or CI/CD?",
+      "repo_url": "https://github.com/SchemedCoder/market-mlops-phase1",
+      "target_subreddit": "u_LectureCreative6684",
+      "recommended_subreddits": ["u_LectureCreative6684", "MLOps", "LearnMachineLearning"],
+      "flair_text": "Project"
+    },
+    {
+      "slug": "skillforge-ai-medallion-agents",
+      "repo": "skillforge-ai",
+      "title": "Combining a Medallion data pipeline, BM25 RAG, and a 4-agent orchestrator in one learning studio",
+      "summary": "**TL;DR:** Agent demos break quickly when the underlying data is messy. I built SkillForge AI to practice uniting a Bronze-Silver-Gold medallion pipeline (JSONL -> deduped Silver -> SQLite Gold), BM25 RAG grounding, a 4-agent orchestrator with visible tool-call traces, and an L2 Logistic Regression model lab.",
+      "what_i_learned": [
+        "Always start with a transparent lexical baseline (like BM25) before assuming you need a complex vector stack.",
+        "Logging tool-call execution traces turns 'why did the agent do that?' from guesswork into normal software debugging.",
+        "Keeping a provider-agnostic LLM layer (OpenAI, Azure OpenAI, AWS Bedrock) protects your app logic from vendor lock-in."
+      ],
+      "try_this": "Build a tiny 2-tool agent script and print a structured JSON trace of every prompt, tool input, tool output, and final answer. Inspect 5 failures—most 'LLM bugs' turn out to be unclear tool descriptions or dirty data.",
+      "discussion_question": "Have you found simple deterministic workflows + BM25 outperform full multi-agent setups in your own experiments?",
+      "repo_url": "https://github.com/SchemedCoder/skillforge-ai",
+      "target_subreddit": "u_LectureCreative6684",
+      "recommended_subreddits": ["u_LectureCreative6684", "AI_Agents", "LLMDevs"],
+      "flair_text": "Showcase"
+    },
+    {
+      "slug": "llm-dataops-agent-lessons",
+      "repo": "LLM-DataOps-Agent",
+      "title": "Using a tool-calling LLM agent to investigate data-quality failures (what actually matters for reliability)",
+      "summary": "**TL;DR:** Everyone builds chatbots; fewer learners build LLM tools that sit inside boring, high-value engineering workflows. I built a FastAPI DataOps agent that runs pandas data-quality checks and lets a function-calling orchestrator inspect failing checks, sample rows, and write structured root-cause reports.",
+      "what_i_learned": [
+        "Strict schema validation, retries, and timeouts around tool calls matter more than clever system prompts.",
+        "Mocked LLM unit tests let you CI-test your agent's routing and error handling for free on every commit.",
+        "Letting the agent pull small row samples and historical stats keeps incident reports grounded instead of speculative."
+      ],
+      "try_this": "Write 3 deterministic data checks in pandas (null rate, duplicate keys, outlier range) and pass only their JSON summary to an LLM with a strict output schema for a triage report.",
+      "discussion_question": "Where have you seen tool-calling agents genuinely save time in engineering workflows vs. where deterministic scripts are still better?",
+      "repo_url": "https://github.com/SchemedCoder/LLM-DataOps-Agent",
+      "target_subreddit": "u_LectureCreative6684",
+      "recommended_subreddits": ["u_LectureCreative6684", "AI_Agents", "dataengineering"],
+      "flair_text": "Discussion"
+    },
+    {
+      "slug": "forward-deployed-copilot-lab",
+      "repo": "forward-deployed-copilot",
+      "title": "Building an interactive ML experiment lab (scikit-learn + Plotly + FastAPI) with a RAG copilot",
+      "summary": "**TL;DR:** Reading ROC-AUC and F1 definitions is fine, but comparing models interactively makes the trade-offs click immediately. I built an interactive FastAPI dashboard where you can launch Random Forest, Gradient Boosting, and Logistic Regression experiments with Plotly curves alongside a Career/Portfolio RAG Copilot.",
+      "what_i_learned": [
+        "Visualizing ROC curves, F1, and inference latency side by side helps learners see why 'highest accuracy' is rarely the best model.",
+        "Wrapping scikit-learn training behind a clean FastAPI endpoint forces you to think about request validation and latency early.",
+        "Pairing a classic ML lab with a small RAG copilot is a great way to practice both tabular ML and LLM engineering in one portfolio repo."
+      ],
+      "try_this": "Train Logistic Regression and Gradient Boosting on an imbalanced dataset, then plot both ROC and Precision-Recall curves and compare inference latency per 1,000 rows.",
+      "discussion_question": "Which ML metric took you the longest to build real intuition for—ROC-AUC, PR-AUC, F1, or calibration?",
+      "repo_url": "https://github.com/SchemedCoder/forward-deployed-copilot",
+      "live_url": "https://forward-deployed-copilot-uyob4gb3za-de.a.run.app",
+      "target_subreddit": "u_LectureCreative6684",
+      "recommended_subreddits": ["u_LectureCreative6684", "LearnMachineLearning", "MLOps"],
+      "flair_text": "Project"
+    },
+    {
+      "slug": "boston-fastapi-oidc-deploy",
+      "repo": "Boston",
+      "title": "How to ship a Python ML/data validation API to Azure with Docker & passwordless GitHub Actions OIDC",
+      "summary": "**TL;DR:** Hardcoding cloud keys in GitHub Secrets is a bad habit to pick up while learning. In my Boston project, I shipped a containerized FastAPI validation service to Azure Container Apps using Docker Compose locally and passwordless GitHub Actions OIDC + Entra ID managed identities + Key Vault in CI/CD.",
+      "what_i_learned": [
+        "Keeping identical Docker images between local Compose and cloud revisions removes 'works on my machine' surprises.",
+        "Adding readiness and liveness probes early is a small habit that saves hours during zero-downtime deployments.",
+        "OIDC federation replaces long-lived cloud secrets with short-lived tokens scoped to your repo workflow."
+      ],
+      "try_this": "Add a `/healthz` endpoint and a minimal multi-stage Dockerfile to your next FastAPI model service, and verify it starts cleanly with zero local state.",
+      "discussion_question": "For people deploying their first Python AI/ML APIs—do you prefer Docker on a PaaS (Cloud Run / Container Apps) or starting on a single VPS?",
+      "repo_url": "https://github.com/SchemedCoder/Boston",
+      "target_subreddit": "u_LectureCreative6684",
+      "recommended_subreddits": ["u_LectureCreative6684", "MLOps", "dataengineering"],
+      "flair_text": "Guide"
+    }
+  ]
+}

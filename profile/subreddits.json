@@ -1,0 +1,60 @@
+{
+  "note": "Always review each subreddit's sidebar rules before cross-posting. Automated scheduled posts ALWAYS target your own profile (u_LectureCreative6684) by default to comply with Reddit anti-spam and subreddit self-promo policies.",
+  "targets": [
+    {
+      "subreddit": "u_LectureCreative6684",
+      "audience": "Your own Reddit profile feed (safe default for bi-weekly automated posts)",
+      "recommended_pillars": [
+        "ml-fundamentals",
+        "llm-and-rag-from-scratch",
+        "agentic-ai-patterns",
+        "mlops-for-learners",
+        "ai-ml-roadmap-and-projects"
+      ],
+      "self_promo_policy": "Full control — safe for direct links and project walkthroughs.",
+      "suggested_flair": null
+    },
+    {
+      "subreddit": "LearnMachineLearning",
+      "audience": "Beginners and intermediate learners studying ML, DL, LLMs, and math intuition",
+      "recommended_pillars": ["ml-fundamentals", "ai-ml-roadmap-and-projects"],
+      "self_promo_policy": "Prefer educational text posts with code/notes; avoid link-dumping.",
+      "suggested_flair": "Project / Resource"
+    },
+    {
+      "subreddit": "LocalLLaMA",
+      "audience": "Open-weight LLM builders, RAG experimenters, and local inference enthusiasts",
+      "recommended_pillars": ["llm-and-rag-from-scratch", "agentic-ai-patterns"],
+      "self_promo_policy": "Technical depth and reproducible setups required; skip generic intros.",
+      "suggested_flair": "Discussion / Resources"
+    },
+    {
+      "subreddit": "LLMDevs",
+      "audience": "Developers shipping LLM apps, RAG pipelines, evals, and agent tooling",
+      "recommended_pillars": ["llm-and-rag-from-scratch", "agentic-ai-patterns"],
+      "self_promo_policy": "Share architecture trade-offs, failure modes, and concrete repos.",
+      "suggested_flair": "Discussion"
+    },
+    {
+      "subreddit": "AI_Agents",
+      "audience": "Builders experimenting with tool calling, MCP, orchestration, and guardrails",
+      "recommended_pillars": ["agentic-ai-patterns"],
+      "self_promo_policy": "Prefer lessons learned and honest evals over hype demos.",
+      "suggested_flair": "Discussion / Showcase"
+    },
+    {
+      "subreddit": "MLOps",
+      "audience": "Practitioners and learners moving ML from notebooks to production",
+      "recommended_pillars": ["mlops-for-learners"],
+      "self_promo_policy": "Focus on CI/CD, reproducibility, monitoring, and real stack trade-offs.",
+      "suggested_flair": "Discussion"
+    },
+    {
+      "subreddit": "dataengineering",
+      "audience": "Data engineers & learners covering DuckDB, Spark, Snowflake, Airflow, quality",
+      "recommended_pillars": ["mlops-for-learners"],
+      "self_promo_policy": "Strict anti-blogspam rules — keep full value in the self-post body.",
+      "suggested_flair": "Discussion"
+    }
+  ]
+}
