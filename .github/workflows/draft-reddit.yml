@@ -2,9 +2,8 @@ name: Draft Reddit AI/ML Post (Email Review)
 
 on:
   schedule:
-    # Twice weekly (bi-weekly): Tuesday & Friday at 07:30 PM IST (14:00 UTC)
-    # Staggered from LinkedIn's Wed & Sat 7:00 PM IST schedule.
-    - cron: "0 14 * * 2,5"
+    # Thrice weekly: Monday, Wednesday & Friday at 07:30 PM IST (14:00 UTC)
+    - cron: "0 14 * * 1,3,5"
   workflow_dispatch:
     inputs:
       pillar:

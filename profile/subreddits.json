@@ -3,7 +3,7 @@
   "targets": [
     {
       "subreddit": "u_LectureCreative6684",
-      "audience": "Your own Reddit profile feed (safe default for bi-weekly automated posts)",
+      "audience": "Your own Reddit profile feed (safe default for thrice-weekly automated posts)",
       "recommended_pillars": [
         "ml-fundamentals",
         "llm-and-rag-from-scratch",

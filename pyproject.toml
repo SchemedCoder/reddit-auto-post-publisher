@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "reddit-auto-post-publisher"
 version = "0.1.0"
-description = "Bi-weekly Reddit Auto-Post Publisher for AI/ML learners (u/LectureCreative6684) — official OAuth 2.0 /api/submit client, arXiv/HN/RSS/GitHub signal collector, grounded Reddit Markdown drafter, Gmail review, and GitHub Actions automation."
+description = "Thrice-weekly Reddit Auto-Post Publisher for AI/ML learners (u/LectureCreative6684) — official OAuth 2.0 /api/submit client, arXiv/HN/RSS/GitHub signal collector, grounded Reddit Markdown drafter, Gmail review, and GitHub Actions automation."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

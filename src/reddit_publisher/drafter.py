@@ -426,7 +426,7 @@ def generate_template_draft(
         )
         source_urls = [sig.url for sig in signals[:4]]
         body = (
-            f"**TL;DR:** A quick bi-weekly digest of recent **{label}** papers, posts, and repos "
+            f"**TL;DR:** A quick digest of recent **{label}** papers, posts, and repos "
             "worth studying if you're building practical AI/ML skills beyond toy notebooks.\n\n"
             f"### Worth reading this week\n\n{bullets}\n\n"
             "### Try this weekend\n\n"
@@ -459,7 +459,7 @@ def generate_template_draft(
         title=title,
         body_markdown=body,
         title_alternatives=[
-            clamp_title(f"Bi-weekly {label} study notes for people learning AI/ML"),
+            clamp_title(f"{label} study notes for people learning AI/ML"),
             clamp_title(f"What caught my eye in {label} this week (and a weekend exercise)"),
         ],
         recommended_subreddits=list(PILLAR_SUBREDDITS.get(pillar, ("u_LectureCreative6684",))),

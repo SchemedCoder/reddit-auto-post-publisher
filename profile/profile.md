@@ -21,7 +21,7 @@ Attract and genuinely help people who are **learning AI/ML** by sharing:
 - **LLM-DataOps-Agent:** FastAPI service where a tool-calling LLM agent inspects pandas data-quality failures, pulls row samples, and drafts root-cause incident reports.
 - **Boston:** Containerized FastAPI data validation service deployed to Azure Container Apps via Docker and passwordless GitHub Actions OIDC.
 
-## 5 Rotating Content Pillars (Bi-Weekly: Tue & Fri)
+## 5 Rotating Content Pillars (Thrice Weekly: Mon, Wed & Fri)
 1. **ml-fundamentals:** Bias-variance, leakage, evaluation metrics (F1/ROC-AUC/PR-AUC), feature engineering, chronological splits, debugging baselines.
 2. **llm-and-rag-from-scratch:** Chunking trade-offs, BM25 vs. vector hybrid search, embeddings, reranking, grounding, RAG evals.
 3. **agentic-ai-patterns:** Tool calling, structured JSON outputs, routing, retries/timeouts, execution traces, why simple workflows often beat multi-agent hype.

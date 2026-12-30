@@ -2,9 +2,9 @@ name: Publish Reddit Post (Official OAuth API)
 
 on:
   schedule:
-    # Twice weekly (bi-weekly) catalog showcase on own profile u_LectureCreative6684:
-    # Tuesday & Friday at 08:30 PM IST (15:00 UTC) — skipped automatically if OAuth secrets unset.
-    - cron: "0 15 * * 2,5"
+    # Thrice weekly catalog showcase on own profile u_LectureCreative6684:
+    # Monday, Wednesday & Friday at 08:30 PM IST (15:00 UTC) — skipped if OAuth secrets unset.
+    - cron: "0 15 * * 1,3,5"
   workflow_dispatch:
     inputs:
       mode:

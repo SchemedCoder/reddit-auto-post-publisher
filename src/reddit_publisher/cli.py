@@ -438,7 +438,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="reddit-publish",
         description=(
-            "Bi-weekly Reddit Auto-Post Publisher for AI/ML learners (u/LectureCreative6684)."
+            "Thrice-weekly Reddit Auto-Post Publisher for AI/ML learners (u/LectureCreative6684)."
         ),
     )
     sub = parser.add_subparsers(dest="command", required=True)

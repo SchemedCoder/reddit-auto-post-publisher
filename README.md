@@ -2,18 +2,21 @@
 
 # Reddit Auto-Post Publisher (AI/ML Learners)
 
-### Official Reddit OAuth 2.0 API &bull; arXiv / HN / RSS / GitHub Signals &bull; Bi-Weekly GitHub Actions
+### Official Reddit OAuth 2.0 API &bull; arXiv / HN / RSS / GitHub Signals &bull; 3&times;/Week GitHub Actions
 
 <p>
+  <a href="https://github.com/SchemedCoder/reddit-auto-post-publisher/actions/workflows/ci.yml">
+    <img src="https://github.com/SchemedCoder/reddit-auto-post-publisher/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
   <img src="https://img.shields.io/badge/Target-u%2FLectureCreative6684-FF4500?logo=reddit&logoColor=white" alt="Reddit u/LectureCreative6684" />
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Runtime_Deps-0_(stdlib_only)-2ea44f" alt="Zero Runtime Dependencies" />
-  <img src="https://img.shields.io/badge/Schedule-Tue_%26_Fri_7%3A30_PM_IST-6366F1?logo=githubactions&logoColor=white" alt="Tue & Fri 7:30 PM IST" />
+  <img src="https://img.shields.io/badge/Schedule-Mon%2C_Wed_%26_Fri_7%3A30_PM_IST-6366F1?logo=githubactions&logoColor=white" alt="Mon, Wed & Fri 7:30 PM IST" />
   <img src="https://img.shields.io/badge/License-MIT-F59E0B" alt="MIT License" />
 </p>
 
 <p>
-  <strong>Bi-weekly Reddit content automation built on pure Python stdlib for <a href="https://www.reddit.com/user/LectureCreative6684/">u/LectureCreative6684</a>.</strong><br/>
+  <strong>Thrice-weekly Reddit content automation built on pure Python stdlib for <a href="https://www.reddit.com/user/LectureCreative6684/">u/LectureCreative6684</a>.</strong><br/>
   Sister repository to <a href="https://github.com/SchemedCoder/linkedin-auto-post-publisher">linkedin-auto-post-publisher</a> — redesigned for Reddit-native Markdown,<br/>
   AI/ML learners, zero hashtags, arXiv signal grounding, Gmail review, and official <code>oauth.reddit.com/api/submit</code> publishing.
 </p>
@@ -27,7 +30,7 @@
 > Reddit closed instant self-service Data API app creation and now requires **manual approval** for new OAuth applications under its Responsible Builder Policy (and unauthenticated `.json` scraping is blocked).
 > This repo therefore supports **two clean paths out of the box**:
 > 1. **Full Automated Publishing** — once you have approved OAuth credentials (`REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_REFRESH_TOKEN`), GitHub Actions posts directly via `POST https://oauth.reddit.com/api/submit`.
-> 2. **Zero-Friction Review & Paste Fallback** — even while approval is pending, the bi-weekly workflow collects AI/ML signals, drafts Reddit-native Markdown, commits it to `drafts/`, and emails you copy-ready Title + Body + Target Subreddit + Flair suggestions.
+> 2. **Zero-Friction Review & Paste Fallback** — even while approval is pending, the thrice-weekly workflow collects AI/ML signals, drafts Reddit-native Markdown, commits it to `drafts/`, and emails you copy-ready Title + Body + Target Subreddit + Flair suggestions.
 >
 > **Safety Default:** Scheduled auto-posts *always* target your own profile (`u_LectureCreative6684`), never third-party subreddits, to avoid spam bans and respect each subreddit's self-promotion rules.
 
@@ -37,9 +40,9 @@
 
 ```mermaid
 flowchart LR
-    subgraph W1["1. Bi-Weekly Draft & Review (Tue & Fri · 7:30 PM IST)"]
+    subgraph W1["1. Thrice-Weekly Draft & Review (Mon, Wed & Fri · 7:30 PM IST)"]
         direction LR
-        CRON1["Cron Trigger<br/>(0 14 * * 2,5 UTC)"] --> SIG["AI/ML Signal Collector<br/>(signals.py)"]
+        CRON1["Cron Trigger<br/>(0 14 * * 1,3,5 UTC)"] --> SIG["AI/ML Signal Collector<br/>(signals.py)"]
         ARX["arXiv Atom API"] --> SIG
         HN["Hacker News API"] --> SIG
         RSS["HF / PyTorch / Simon / DuckDB"] --> SIG
@@ -52,7 +55,7 @@ flowchart LR
 
     MAIL -->|"Approve / cross-post"| W2
 
-    subgraph W2["2. Official Reddit Publisher (Tue & Fri · 8:30 PM IST or Manual)"]
+    subgraph W2["2. Official Reddit Publisher (Mon, Wed & Fri · 8:30 PM IST or Manual)"]
         direction LR
         SRC["posts/catalog.json<br/>or Custom Approved Copy"] --> CLI["reddit-publish CLI<br/>(cli.py)"]
         CLI --> AUTH["OAuth 2.0 Refresh Token<br/>(oauth.reddit.com)"]
@@ -93,7 +96,7 @@ Every scheduled draft rotates across five pillars defined in [`profile/profile.m
 reddit-auto-post-publisher/
 ├── .github/workflows/
 │   ├── ci.yml                     # Ruff lint + offline pytest + catalog validation
-│   ├── draft-reddit.yml           # Tue & Fri 7:30 PM IST draft + Gmail review
+│   ├── draft-reddit.yml           # Mon, Wed & Fri 7:30 PM IST draft + Gmail review
 │   ├── publish-reddit.yml         # Official /api/submit publishing (profile default)
 │   └── instant-reddit-post.yml    # On-demand draft & optional live post
 ├── profile/
@@ -186,13 +189,13 @@ Add these under **Settings → Secrets and variables → Actions**:
 | `REDDIT_USER_AGENT` | Variable | Publish | Defaults to `python:reddit-auto-post-publisher:v0.1.0 (by /u/LectureCreative6684)` |
 | `REDDIT_CREDENTIAL_VERIFIED_AT` | Variable | Draft | Optional `YYYY-MM-DD` — triggers 75-day check-in banner in review emails |
 
-### Adjusting the Bi-Weekly Schedule
+### Adjusting the Schedule
 
-Both workflows default to **twice a week (Tue & Fri)** staggered from LinkedIn (`Wed & Sat`):
-- Draft & Email Review: `cron: "0 14 * * 2,5"` (7:30 PM IST)
-- Catalog Publish (profile default): `cron: "0 15 * * 2,5"` (8:30 PM IST)
+Both workflows default to **thrice a week (Mon, Wed & Fri)**:
+- Draft & Email Review: `cron: "0 14 * * 1,3,5"` (7:30 PM IST)
+- Catalog Publish (profile default): `cron: "0 15 * * 1,3,5"` (8:30 PM IST)
 
-If you prefer **once every two weeks (fortnightly)** instead of twice a week, change the cron expression to `"0 14 1,15 * *"` (1st & 15th of each month).
+To change frequency, edit the `cron` expression (e.g., `"0 14 * * 2,5"` for twice a week or `"0 14 1,15 * *"` for fortnightly).
 
 ---
 
