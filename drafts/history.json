@@ -1,6 +1,11 @@
 {
-  "last_pillar": "ml-fundamentals",
-  "used_urls": [],
+  "last_pillar": "llm-and-rag-from-scratch",
+  "used_urls": [
+    "https://simonwillison.net/2027/Jan/1/ben-collins/",
+    "https://simonwillison.net/2026/Dec/31/unkernel/",
+    "https://arxiv.org/abs/2612.51184v1",
+    "https://arxiv.org/abs/2612.51117v1"
+  ],
   "drafts": [
     {
       "date": "2026-12-29",
@@ -8,6 +13,18 @@
       "title": "Why accuracy lies on imbalanced datasets (and the 3-step check I wish I learned earlier)",
       "file": "drafts/2026-12-29-ml-fundamentals.md",
       "source_urls": []
+    },
+    {
+      "date": "2027-01-01",
+      "pillar": "llm-and-rag-from-scratch",
+      "title": "[LLM & RAG From Scratch] Notes & resources worth reading if you're learning LLM & RAG From Scratch",
+      "file": "drafts/2027-01-01-llm-and-rag-from-scratch.md",
+      "source_urls": [
+        "https://simonwillison.net/2027/Jan/1/ben-collins/",
+        "https://simonwillison.net/2026/Dec/31/unkernel/",
+        "https://arxiv.org/abs/2612.51184v1",
+        "https://arxiv.org/abs/2612.51117v1"
+      ]
     }
   ]
 }
